@@ -1,0 +1,157 @@
+{
+  "recipes": [
+    {
+      "id": 1,
+      "name": "Simple Pasta Aglio e Olio",
+      "ingredients": ["pasta", "garlic", "olive oil", "red pepper flakes", "salt"],
+      "dietary_tags": ["vegetarian", "dairy_free"],
+      "instructions": [
+        "Boil pasta in salted water until al dente",
+        "Cook minced garlic in olive oil until fragrant",
+        "Toss pasta with garlic oil and season with pepper flakes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Vegetable Stir Fry",
+      "ingredients": ["broccoli", "carrot", "soy sauce", "garlic", "ginger", "oil"],
+      "dietary_tags": ["vegan", "gluten_free"],
+      "instructions": [
+        "Heat oil in a wok",
+        "Add garlic and ginger, cook until fragrant",
+        "Add vegetables and stir fry for 5-7 minutes",
+        "Add soy sauce and serve"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Chicken and Rice",
+      "ingredients": ["chicken", "rice", "onion", "garlic", "broth", "oil"],
+      "dietary_tags": [],
+      "instructions": [
+        "Season and cook chicken until golden",
+        "Cook onion and garlic in the same pan",
+        "Add rice and toast for 2 minutes",
+        "Add broth, bring to boil, then simmer until rice is cooked"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Buddha Bowl",
+      "ingredients": ["quinoa", "chickpeas", "kale", "sweet potato", "tahini", "lemon"],
+      "dietary_tags": ["vegan", "vegetarian"],
+      "instructions": [
+        "Cook quinoa according to package directions",
+        "Roast sweet potato and chickpeas at 400F for 25 minutes",
+        "Massage kale with tahini and lemon",
+        "Combine all ingredients in a bowl"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Omelette",
+      "ingredients": ["eggs", "butter", "salt", "pepper", "cheese"],
+      "dietary_tags": ["vegetarian"],
+      "instructions": [
+        "Beat eggs with salt and pepper",
+        "Melt butter in a non-stick pan",
+        "Pour eggs and let cook for 1 minute",
+        "Add cheese and fold when nearly set"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Grilled Fish",
+      "ingredients": ["fish", "lemon", "olive oil", "garlic", "salt", "pepper"],
+      "dietary_tags": ["gluten_free", "dairy_free"],
+      "instructions": [
+        "Season fish with salt and pepper",
+        "Brush with olive oil and garlic",
+        "Grill for 4-5 minutes per side",
+        "Finish with fresh lemon juice"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Paneer Butter Masala",
+      "ingredients": ["paneer", "butter", "tomato", "garlic", "cream", "ginger", "salt", "pepper"],
+      "dietary_tags": ["vegetarian"],
+      "instructions": [
+        "Cut paneer into cubes and fry until golden, set aside",
+        "Blend tomatoes with garlic and ginger to make smooth paste",
+        "Melt butter in a pan and add tomato paste, cook for 5 minutes",
+        "Add cream and simmer for 3 minutes",
+        "Add paneer cubes and season with salt and pepper",
+        "Simmer for 10 minutes until sauce thickens",
+        "Serve hot with rice or naan"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Spaghetti Carbonara",
+      "ingredients": ["spaghetti", "eggs", "bacon", "parmesan cheese", "salt", "pepper"],
+      "dietary_tags": ["vegetarian"],
+      "instructions": [
+        "Cook spaghetti in salted boiling water",
+        "Fry bacon until crispy, then chop",
+        "Beat eggs with grated parmesan",
+        "Toss hot pasta with bacon, then add egg mixture off heat",
+        "Mix quickly and serve immediately"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Tacos al Pastor",
+      "ingredients": ["pork", "pineapple", "corn tortillas", "onion", "cilantro", "lime"],
+      "dietary_tags": [],
+      "instructions": [
+        "Marinate pork in achiote, vinegar, and spices",
+        "Cook pork on a vertical spit or in a pan until caramelized",
+        "Warm tortillas",
+        "Serve pork in warm tortillas with pineapple, onion, and cilantro",
+        "Finish with lime juice"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Thai Green Curry",
+      "ingredients": ["coconut milk", "chicken", "green chili", "fish sauce", "lime", "coriander"],
+      "dietary_tags": [],
+      "instructions": [
+        "Toast green chilis and make paste",
+        "Heat coconut milk and stir in green curry paste",
+        "Add diced chicken and simmer until cooked",
+        "Add fish sauce and lime juice",
+        "Garnish with fresh coriander and serve with rice"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Tomato Soup",
+      "ingredients": ["tomato", "onion", "garlic", "cream", "salt", "pepper", "olive oil"],
+      "dietary_tags": ["vegetarian", "dairy_free"],
+      "instructions": [
+        "Sauté onion and garlic in olive oil",
+        "Add fresh or canned tomatoes",
+        "Simmer for 20 minutes",
+        "Blend until smooth",
+        "Stir in cream (optional)",
+        "Season with salt and pepper"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Margherita Pizza",
+      "ingredients": ["pizza dough", "tomato sauce", "mozzarella", "basil", "olive oil", "salt"],
+      "dietary_tags": ["vegetarian"],
+      "instructions": [
+        "Preheat oven to 475F",
+        "Stretch pizza dough on a baking sheet",
+        "Spread tomato sauce evenly",
+        "Add torn mozzarella cheese",
+        "Bake for 12-15 minutes until golden",
+        "Top with fresh basil and drizzle with olive oil"
+      ]
+    }
+  ]
+}

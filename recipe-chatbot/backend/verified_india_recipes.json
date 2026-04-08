@@ -1,0 +1,884 @@
+{
+  "recipes": [
+    {
+      "name": "Samosa",
+      "ingredients": ["flour", "potato", "peas", "onion", "salt", "oil", "cumin", "ginger"],
+      "prep_time": 45,
+      "difficulty": "Medium",
+      "calories": 262,
+      "description": "Crispy triangular pastry with spiced potato and peas filling",
+      "steps": [
+        "Mix flour with salt and oil, make dough with water",
+        "Let dough rest for 30 minutes",
+        "Boil and mash potatoes, add peas, spices",
+        "Roll dough thin, cut into strips, fold into triangles",
+        "Fill with potato mixture",
+        "Deep fry at 350°F until golden brown"
+      ]
+    },
+    {
+      "name": "Aloo Paratha",
+      "ingredients": ["flour", "potato", "onion", "ginger", "green chili", "oil", "salt", "cumin"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 245,
+      "description": "Indian stuffed flatbread with potato and spices",
+      "steps": [
+        "Make dough with flour, salt, water and oil",
+        "Boil and mash potatoes with onion, ginger, spices",
+        "Roll dough into circles, stuff with potato mixture",
+        "Seal edges and flatten slightly",
+        "Cook on hot griddle until golden brown spots appear",
+        "Serve hot with yogurt"
+      ]
+    },
+    {
+      "name": "Dal Tadka",
+      "ingredients": ["lentils", "onion", "garlic", "ginger", "tomato", "cumin", "oil", "salt"],
+      "prep_time": 35,
+      "difficulty": "Easy",
+      "calories": 206,
+      "description": "Spiced lentil curry with tempering",
+      "steps": [
+        "Soak lentils for 15 minutes",
+        "Boil lentils until soft (20 min)",
+        "Heat oil, add cumin seeds",
+        "Add garlic, ginger, cook 1 minute",
+        "Add onion, tomato, cook 5 minutes",
+        "Mix with cooked lentils, simmer 5 minutes"
+      ]
+    },
+    {
+      "name": "Butter Chicken",
+      "ingredients": ["chicken", "yogurt", "cream", "butter", "tomato", "garlic", "ginger", "cumin"],
+      "prep_time": 40,
+      "difficulty": "Medium",
+      "calories": 389,
+      "description": "Creamy tomato based chicken curry",
+      "steps": [
+        "Marinate chicken in yogurt, spices for 30 min",
+        "Grill or pan-fry chicken until cooked",
+        "Make tomato sauce with garlic, ginger",
+        "Add cream and butter to sauce",
+        "Cut cooked chicken into pieces, add to sauce",
+        "Simmer for 10 minutes"
+      ]
+    },
+    {
+      "name": "Aloo Gobi",
+      "ingredients": ["potato", "cauliflower", "onion", "ginger", "garlic", "cumin", "oil", "salt"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 156,
+      "description": "Dry spiced potato and cauliflower curry",
+      "steps": [
+        "Cut potatoes and cauliflower into small pieces",
+        "Heat oil, add cumin seeds",
+        "Add onion, ginger, garlic, stir",
+        "Add potatoes, cook 10 minutes",
+        "Add cauliflower, cook 8 minutes",
+        "Season with salt, serve hot"
+      ]
+    },
+    {
+      "name": "Chicken Tikka Masala",
+      "ingredients": ["chicken", "yogurt", "cream", "tomato", "garlic", "ginger", "cumin", "butter"],
+      "prep_time": 50,
+      "difficulty": "Medium",
+      "calories": 412,
+      "description": "Marinated chicken in creamy tomato sauce",
+      "steps": [
+        "Marinate chicken cubes in yogurt, spices overnight",
+        "Grill chicken pieces until cooked",
+        "Make sauce: cook tomato, cream, spices",
+        "Add cooked chicken to sauce",
+        "Simmer 15 minutes",
+        "Serve with rice or naan"
+      ]
+    },
+    {
+      "name": "Roti",
+      "ingredients": ["flour", "water", "salt", "oil"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 104,
+      "description": "Indian unleavened flatbread",
+      "steps": [
+        "Mix flour, salt, water to make soft dough",
+        "Knead for 10 minutes, let rest 15 min",
+        "Divide into small balls",
+        "Roll each ball into thin flat circle",
+        "Cook on hot griddle 30 seconds each side",
+        "Rotate with stick to puff up"
+      ]
+    },
+    {
+      "name": "Dosa",
+      "ingredients": ["rice", "lentils", "water", "salt", "oil", "cumin"],
+      "prep_time": 1200,
+      "difficulty": "Hard",
+      "calories": 168,
+      "description": "South Indian fermented crepe, requires overnight fermentation",
+      "steps": [
+        "Soak rice and lentils for 4 hours",
+        "Grind rice and lentils with water to fine paste",
+        "Add salt, ferment overnight",
+        "Heat griddle with oil",
+        "Spread batter thin on griddle",
+        "Cook until edges crisp, serve with chutney"
+      ]
+    },
+    {
+      "name": "Khichdi",
+      "ingredients": ["rice", "lentils", "ghee", "cumin", "onion", "water", "salt"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 185,
+      "description": "Simple one-pot rice and lentil comfort food",
+      "steps": [
+        "Wash rice and lentils",
+        "Heat ghee, add cumin seeds",
+        "Add onion, cook until golden",
+        "Add rice, lentils, stir",
+        "Add water (2:1 ratio), bring to boil",
+        "Cook covered on low heat until soft"
+      ]
+    },
+    {
+      "name": "Paneer Tikka",
+      "ingredients": ["paneer", "yogurt", "ginger", "garlic", "cumin", "oil", "lemon"],
+      "prep_time": 35,
+      "difficulty": "Easy",
+      "calories": 198,
+      "description": "Grilled marinated cheese cubes",
+      "steps": [
+        "Cut paneer into cubes",
+        "Make marinade: yogurt, ginger, garlic, spices",
+        "Marinate paneer for 30 minutes",
+        "Thread on skewers",
+        "Grill until brown spots appear",
+        "Squeeze lemon juice, serve hot"
+      ]
+    },
+    {
+      "name": "Chana Masala",
+      "ingredients": ["chickpeas", "onion", "tomato", "ginger", "garlic", "cumin", "oil", "salt"],
+      "prep_time": 30,
+      "difficulty": "Easy",
+      "calories": 298,
+      "description": "Spiced chickpea curry",
+      "steps": [
+        "Heat oil, add cumin seeds",
+        "Add onion, ginger, garlic, cook 2 minutes",
+        "Add tomato, cook until soft",
+        "Add cooked chickpeas, spices",
+        "Simmer 15 minutes",
+        "Serve with rice or flatbread"
+      ]
+    },
+    {
+      "name": "Biryani",
+      "ingredients": ["rice", "chicken", "yogurt", "onion", "ginger", "garlic", "ghee", "cumin"],
+      "prep_time": 60,
+      "difficulty": "Hard",
+      "calories": 356,
+      "description": "Layered rice and meat dish",
+      "steps": [
+        "Marinate chicken in yogurt, spices",
+        "Fry onions until golden, set aside",
+        "Layer rice, chicken, fried onions",
+        "Dot with ghee",
+        "Cover, cook on high heat 2 minutes",
+        "Cook on low heat 45 minutes"
+      ]
+    },
+    {
+      "name": "Pakora",
+      "ingredients": ["flour", "potatoes", "onion", "cauliflower", "salt", "oil", "cumin", "water"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 189,
+      "description": "Crispy vegetable fritters",
+      "steps": [
+        "Mix flour, salt, water to make thick batter",
+        "Cut vegetables into small pieces",
+        "Dip vegetables in batter",
+        "Deep fry in hot oil",
+        "Fry until golden brown and crispy",
+        "Drain on paper towel, serve hot"
+      ]
+    },
+    {
+      "name": "Naan",
+      "ingredients": ["flour", "yogurt", "water", "salt", "oil", "garlic"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 262,
+      "description": "Indian leavened flatbread from tandoor oven",
+      "steps": [
+        "Mix flour, yogurt, water, salt to make dough",
+        "Knead for 10 minutes, rest 2 hours",
+        "Divide into balls, roll into ovals",
+        "Heat cast iron skillet or tawa",
+        "Cook naan 4-5 minutes per side until puffed",
+        "Brush with oil, serve hot"
+      ]
+    },
+    {
+      "name": "Tandoori Chicken",
+      "ingredients": ["chicken", "yogurt", "ginger", "garlic", "cumin", "oil", "lemon", "salt"],
+      "prep_time": 35,
+      "difficulty": "Medium",
+      "calories": 305,
+      "description": "Marinated and grilled chicken",
+      "steps": [
+        "Make marinade: yogurt, ginger, garlic, spices",
+        "Marinate chicken pieces 30 minutes",
+        "Thread on skewers",
+        "Grill or bake at 425°F for 25 minutes",
+        "Turn halfway",
+        "Squeeze lemon, serve hot"
+      ]
+    },
+    {
+      "name": "Chole Bhature",
+      "ingredients": ["flour", "chickpeas", "yogurt", "water", "salt", "onion", "ginger", "oil"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 401,
+      "description": "Fried dough with spiced chickpea curry",
+      "steps": [
+        "Make dough: flour, yogurt, salt, baking powder",
+        "Let rest 4 hours",
+        "Heat oil for deep frying",
+        "Roll dough into circles, fry until puffed",
+        "Cook chickpeas with onion, ginger, spices",
+        "Serve fried bhature with chickpea curry"
+      ]
+    },
+    {
+      "name": "Idli",
+      "ingredients": ["rice", "lentils", "water", "salt"],
+      "prep_time": 800,
+      "difficulty": "Medium",
+      "calories": 97,
+      "description": "Steamed rice and lentil cake, requires fermentation",
+      "steps": [
+        "Soak rice and lentils separately 4 hours",
+        "Grind each separately to smooth paste",
+        "Mix pastes, add salt",
+        "Ferment overnight",
+        "Pour into idli molds",
+        "Steam for 10 minutes until cooked"
+      ]
+    },
+    {
+      "name": "Sambar",
+      "ingredients": ["lentils", "vegetables", "tamarind", "turmeric", "cumin", "oil", "salt"],
+      "prep_time": 35,
+      "difficulty": "Medium",
+      "calories": 156,
+      "description": "South Indian lentil and vegetable stew",
+      "steps": [
+        "Boil lentils until soft",
+        "Cut vegetables into small pieces",
+        "Add vegetables to lentils, cook 10 minutes",
+        "Add tamarind pulp, turmeric",
+        "Temper oil, add cumin seeds, pour over",
+        "Simmer 5 minutes, serve with idli"
+      ]
+    },
+    {
+      "name": "Rasam",
+      "ingredients": ["tamarind", "water", "pepper", "cumin", "lentils", "tomato", "salt", "oil"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 42,
+      "description": "South Indian spiced lentil soup",
+      "steps": [
+        "Boil lentils with turmeric",
+        "Heat oil, add cumin, pepper",
+        "Add tamarind extract, tomato",
+        "Add cooked lentils, water",
+        "Bring to boil",
+        "Simmer 5 minutes, serve hot"
+      ]
+    },
+    {
+      "name": "Dhokla",
+      "ingredients": ["gram flour", "yogurt", "water", "salt", "oil", "cumin"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 112,
+      "description": "Steamed gram flour cake",
+      "steps": [
+        "Mix gram flour, yogurt, water, salt to batter",
+        "Add baking soda just before steaming",
+        "Pour into greased pan",
+        "Steam for 15 minutes",
+        "Cool slightly, cut into pieces",
+        "Temper oil, cumin, pour over"
+      ]
+    },
+    {
+      "name": "Upma",
+      "ingredients": ["semolina", "onion", "carrot", "peas", "oil", "cumin", "water", "salt"],
+      "prep_time": 15,
+      "difficulty": "Easy",
+      "calories": 189,
+      "description": "Savory semolina breakfast dish",
+      "steps": [
+        "Roast semolina in dry pan",
+        "Heat oil, add cumin seeds",
+        "Add onion, vegetables, stir",
+        "Add roasted semolina, stir",
+        "Add boiling water gradually",
+        "Cook until water absorbed"
+      ]
+    },
+    {
+      "name": "Poha",
+      "ingredients": ["rice flakes", "potato", "onion", "turmeric", "oil", "salt", "cumin"],
+      "prep_time": 10,
+      "difficulty": "Easy",
+      "calories": 156,
+      "description": "Quick breakfast made with flattened rice",
+      "steps": [
+        "Wash rice flakes, drain",
+        "Heat oil, add cumin seeds",
+        "Add onion, potato, cook 5 minutes",
+        "Add rice flakes, turmeric, salt",
+        "Mix well, cook 3 minutes",
+        "Serve hot"
+      ]
+    },
+    {
+      "name": "Puri",
+      "ingredients": ["flour", "salt", "water", "oil"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 180,
+      "description": "Deep fried Indian bread that puffs up",
+      "steps": [
+        "Mix flour, salt with water to make stiff dough",
+        "Knead for 5 minutes, rest 15 minutes",
+        "Divide into small balls",
+        "Roll into thin circles",
+        "Deep fry in hot oil",
+        "Puri will puff up when cooked"
+      ]
+    },
+    {
+      "name": "Gulab Jamun",
+      "ingredients": ["milk powder", "flour", "sugar", "milk", "oil", "cardamom"],
+      "prep_time": 45,
+      "difficulty": "Medium",
+      "calories": 267,
+      "description": "Sweet fried milk dumplings in sugar syrup",
+      "steps": [
+        "Mix milk powder, flour with milk",
+        "Roll into small balls",
+        "Deep fry until golden brown",
+        "Make sugar syrup with water, sugar, cardamom",
+        "Drop fried balls into hot syrup",
+        "Soak for 30 minutes"
+      ]
+    },
+    {
+      "name": "Kheer",
+      "ingredients": ["rice", "milk", "sugar", "cardamom", "nuts", "ghee"],
+      "prep_time": 40,
+      "difficulty": "Easy",
+      "calories": 289,
+      "description": "Rice pudding made with milk and nuts",
+      "steps": [
+        "Wash rice, roast in ghee",
+        "Add milk, bring to boil",
+        "Simmer on low heat 30 minutes",
+        "Stir occasionally until rice is soft",
+        "Add sugar, cardamom powder",
+        "Cook 5 more minutes, garnish with nuts"
+      ]
+    },
+    {
+      "name": "Jalebi",
+      "ingredients": ["flour", "sugar", "water", "oil", "cardamom", "turmeric"],
+      "prep_time": 45,
+      "difficulty": "Hard",
+      "calories": 267,
+      "description": "Spiral-shaped sweet fried snack",
+      "steps": [
+        "Make fermented batter from flour, water",
+        "Make sugar syrup with cardamom",
+        "Heat oil in deep pan",
+        "Squeeze batter into spiral shape with bottle",
+        "Fry until golden",
+        "Soak in hot sugar syrup"
+      ]
+    },
+    {
+      "name": "Pani Puri",
+      "ingredients": ["puri", "potato", "onion", "tamarind", "water", "salt", "cumin"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 180,
+      "description": "Crispy shells filled with potatoes and flavored water",
+      "steps": [
+        "Make puri dough, fry into hollow balls",
+        "Boil and mash potatoes with spices",
+        "Make spiced water with tamarind",
+        "Fill puris with potato mixture",
+        "Pour in flavored water",
+        "Eat immediately"
+      ]
+    },
+    {
+      "name": "Spring Roll",
+      "ingredients": ["flour", "cabbage", "carrot", "onion", "oil", "salt"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 156,
+      "description": "Crispy vegetable-filled rolls",
+      "steps": [
+        "Make thin flour crepes",
+        "Stir-fry cabbage, carrot, onion",
+        "Cool filling",
+        "Fill crepe with vegetable mixture",
+        "Roll tightly, seal edges",
+        "Deep fry until golden"
+      ]
+    },
+    {
+      "name": "Momos",
+      "ingredients": ["flour", "chicken", "onion", "ginger", "water", "salt", "oil"],
+      "prep_time": 40,
+      "difficulty": "Hard",
+      "calories": 189,
+      "description": "Steamed dumplings filled with chicken",
+      "steps": [
+        "Make dough from flour, water, salt",
+        "Cook chicken with onion, ginger, spices",
+        "Roll dough thin, cut into circles",
+        "Fill with chicken mixture",
+        "Fold into crescent shape",
+        "Steam for 15 minutes until cooked"
+      ]
+    },
+    {
+      "name": "Dum Aloo",
+      "ingredients": ["potato", "yogurt", "onion", "ginger", "tomato", "oil", "cumin", "salt"],
+      "prep_time": 35,
+      "difficulty": "Medium",
+      "calories": 256,
+      "description": "Potatoes cooked in rich spiced gravy",
+      "steps": [
+        "Peel and boil potatoes until 3/4 cooked",
+        "Make paste of onion, ginger",
+        "Heat oil, fry potatoes until golden",
+        "Add onion paste, cook 2 minutes",
+        "Add yogurt, tomato, spices",
+        "Simmer until potatoes fully cooked"
+      ]
+    },
+    {
+      "name": "Methi Matar Malai",
+      "ingredients": ["fenugreek leaves", "peas", "cream", "onion", "ginger", "garlic", "oil"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 198,
+      "description": "Fenugreek leaves and peas in creamy sauce",
+      "steps": [
+        "Blanch fenugreek leaves briefly",
+        "Heat oil, add garlic, ginger",
+        "Add onion, cook until soft",
+        "Add fenugreek, peas",
+        "Add cream, salt, spices",
+        "Simmer 10 minutes"
+      ]
+    },
+    {
+      "name": "Malai Kofta",
+      "ingredients": ["cottages cheese", "cream", "potato", "oil", "onion", "tomato", "garlic"],
+      "prep_time": 45,
+      "difficulty": "Medium",
+      "calories": 367,
+      "description": "Cottage cheese and potato balls in creamy sauce",
+      "steps": [
+        "Mix cottage cheese, potato, cream",
+        "Roll into balls",
+        "Make tomato-cream sauce with garlic",
+        "Deep fry potato balls until golden",
+        "Add to sauce, simmer",
+        "Serve hot"
+      ]
+    },
+    {
+      "name": "Rajma",
+      "ingredients": ["kidney beans", "onion", "tomato", "garlic", "oil", "cumin", "salt"],
+      "prep_time": 90,
+      "difficulty": "Easy",
+      "calories": 234,
+      "description": "Red kidney bean curry",
+      "steps": [
+        "Soak kidney beans overnight",
+        "Pressure cook beans until soft",
+        "Heat oil, add cumin seeds",
+        "Add onion, garlic, cook",
+        "Add tomato, cook until soft",
+        "Add cooked beans, simmer 20 minutes"
+      ]
+    },
+    {
+      "name": "Toor Dal",
+      "ingredients": ["toor lentils", "turmeric", "salt", "oil", "cumin", "garlic"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 206,
+      "description": "Pigeon pea lentil curry",
+      "steps": [
+        "Soak toor lentils 30 minutes",
+        "Boil until soft with turmeric",
+        "Heat oil, add cumin seeds, garlic",
+        "Pour over cooked lentils",
+        "Simmer 5 minutes",
+        "Serve with rice"
+      ]
+    },
+    {
+      "name": "Masala Dosa",
+      "ingredients": ["rice", "lentils", "potato", "onion", "oil", "cumin", "turmeric"],
+      "prep_time": 900,
+      "difficulty": "Hard",
+      "calories": 280,
+      "description": "South Indian crepe filled with spiced potatoes, requires fermentation",
+      "steps": [
+        "Prepare dosa batter (fermented overnight)",
+        "Boil and mash potatoes with spices",
+        "Heat griddle, pour batter thin",
+        "Cook until crispy",
+        "Fill with potato mixture",
+        "Serve with sambar and chutney"
+      ]
+    },
+    {
+      "name": "Okra Fry",
+      "ingredients": ["okra", "flour", "onion", "salt", "oil", "cumin", "turmeric"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 136,
+      "description": "Crispy fried okra",
+      "steps": [
+        "Wash and dry okra thoroughly",
+        "Cut lengthwise into thin strips",
+        "Mix with flour, salt, turmeric",
+        "Heat oil in pan",
+        "Fry okra until crispy",
+        "Spring onions optional"
+      ]
+    },
+    {
+      "name": "Baingan Bharta",
+      "ingredients": ["eggplant", "onion", "tomato", "ginger", "garlic", "oil", "salt"],
+      "prep_time": 30,
+      "difficulty": "Easy",
+      "calories": 124,
+      "description": "Mashed roasted eggplant curry",
+      "steps": [
+        "Roast eggplant over flame until soft",
+        "Peel and mash",
+        "Heat oil, add onion, ginger, garlic",
+        "Add tomato, cook until soft",
+        "Add mashed eggplant",
+        "Cook 10 minutes, season with salt"
+      ]
+    },
+    {
+      "name": "Palak Paneer",
+      "ingredients": ["spinach", "paneer", "cream", "onion", "garlic", "oil", "salt"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 245,
+      "description": "Spinach and cottage cheese curry",
+      "steps": [
+        "Blanch spinach, blend to smooth paste",
+        "Fry paneer cubes until golden",
+        "Heat oil, add garlic, onion",
+        "Add spinach paste, cream",
+        "Add fried paneer",
+        "Simmer 10 minutes"
+      ]
+    },
+    {
+      "name": "Garlic Naan",
+      "ingredients": ["flour", "yogurt", "water", "salt", "oil", "garlic"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 289,
+      "description": "Naan bread topped with garlic",
+      "steps": [
+        "Make standard naan dough",
+        "Let rise 2 hours",
+        "Roll into oval shapes",
+        "Heat griddle or cast iron",
+        "Cook 4-5 minutes per side until puffed",
+        "Top with oil and minced garlic"
+      ]
+    },
+    {
+      "name": "Pav Bhaji",
+      "ingredients": ["potato", "peas", "butter", "bread", "onion", "tomato", "salt", "spices"],
+      "prep_time": 30,
+      "difficulty": "Easy",
+      "calories": 412,
+      "description": "Spiced vegetables with buttered bread",
+      "steps": [
+        "Boil and mash potatoes",
+        "Heat butter, add onion, tomato",
+        "Add mashed potato, peas",
+        "Cook 15 minutes, mash mixture",
+        "Toast bread in butter",
+        "Serve bhaji with buttered bread"
+      ]
+    },
+    {
+      "name": "Mix Veg Curry",
+      "ingredients": ["potato", "carrot", "peas", "onion", "tomato", "oil", "cumin", "salt"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 167,
+      "description": "Mixed vegetable curry",
+      "steps": [
+        "Cut vegetables into cubes",
+        "Heat oil, add cumin seeds",
+        "Add onion, cook until soft",
+        "Add tomato, cook 2 minutes",
+        "Add all vegetables",
+        "Cook 15 minutes until soft"
+      ]
+    },
+    {
+      "name": "Chole Kulche",
+      "ingredients": ["flour", "chickpeas", "onion", "ginger", "salt", "oil", "water"],
+      "prep_time": 30,
+      "difficulty": "Medium",
+      "calories": 356,
+      "description": "Chickpea curry with leavened bread",
+      "steps": [
+        "Prepare kulche dough, let rise",
+        "Cook chickpeas with onion, spices",
+        "Bake kulche at 425°F for 15 minutes",
+        "Top with butter",
+        "Serve with chickpea curry",
+        "Garnish with onion"
+      ]
+    },
+    {
+      "name": "Tomato Soup",
+      "ingredients": ["tomato", "water", "cream", "salt", "oil", "cumin"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 89,
+      "description": "Creamy tomato soup",
+      "steps": [
+        "Chop tomatoes",
+        "Heat oil, add tomatoes",
+        "Add water, salt, cumin",
+        "Simmer 15 minutes",
+        "Blend to smooth",
+        "Add cream, heat through"
+      ]
+    },
+    {
+      "name": "Omelette",
+      "ingredients": ["eggs", "onion", "salt", "oil", "green chili"],
+      "prep_time": 10,
+      "difficulty": "Easy",
+      "calories": 156,
+      "description": "Fluffy folded egg dish",
+      "steps": [
+        "Beat eggs with salt",
+        "Heat oil in pan",
+        "Pour beaten eggs",
+        "Let set for 30 seconds",
+        "Add onion, chili to one half",
+        "Fold and serve"
+      ]
+    },
+    {
+      "name": "Scrambled Eggs",
+      "ingredients": ["eggs", "onion", "salt", "oil", "green chili", "tomato"],
+      "prep_time": 10,
+      "difficulty": "Easy",
+      "calories": 189,
+      "description": "Soft scrambled eggs with vegetables",
+      "steps": [
+        "Beat eggs with salt",
+        "Heat oil, add onion, chili",
+        "Add tomato, cook 1 minute",
+        "Pour beaten eggs",
+        "Stir constantly until cooked",
+        "Serve hot"
+      ]
+    },
+    {
+      "name": "Fried Rice",
+      "ingredients": ["rice", "egg", "onion", "carrot", "peas", "soy sauce", "oil"],
+      "prep_time": 15,
+      "difficulty": "Easy",
+      "calories": 298,
+      "description": "Stir-fried cooked rice with vegetables and egg",
+      "steps": [
+        "Heat oil, scramble egg",
+        "Remove egg, add onion, carrot, peas",
+        "Add cooked rice",
+        "Stir-fry 5 minutes",
+        "Add soy sauce, mix well",
+        "Add back egg, toss"
+      ]
+    },
+    {
+      "name": "Chicken Fried Rice",
+      "ingredients": ["rice", "chicken", "egg", "onion", "carrot", "soy sauce", "oil"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 356,
+      "description": "Stir-fried rice with chicken",
+      "steps": [
+        "Cook and cut chicken",
+        "Heat oil, scramble egg, remove",
+        "Add chicken, onion, carrot, peas",
+        "Add rice, stir-fry",
+        "Add soy sauce, mix",
+        "Add egg back"
+      ]
+    },
+    {
+      "name": "Noodles",
+      "ingredients": ["wheat noodles", "egg", "onion", "carrot", "oil", "soy sauce", "water"],
+      "prep_time": 15,
+      "difficulty": "Easy",
+      "calories": 289,
+      "description": "Stir-fried noodles",
+      "steps": [
+        "Boil noodles, drain",
+        "Heat oil in wok",
+        "Add egg, scramble",
+        "Add vegetables",
+        "Add noodles",
+        "Add soy sauce, toss well"
+      ]
+    },
+    {
+      "name": "Vegetable Noodles",
+      "ingredients": [" noodles", "cabbage", "carrot", "onion", "oil", "salt", "water"],
+      "prep_time": 15,
+      "difficulty": "Easy",
+      "calories": 234,
+      "description": "Veggie-filled noodles",
+      "steps": [
+        "Boil noodles, drain",
+        "Heat oil, add vegetables",
+        "Stir-fry 3 minutes",
+        "Add noodles",
+        "Toss 5 minutes",
+        "Season with salt"
+      ]
+    },
+    {
+      "name": "Vegetable Pulao",
+      "ingredients": ["rice", "carrot", "peas", "onion", "cumin", "ghee", "salt", "water"],
+      "prep_time": 25,
+      "difficulty": "Medium",
+      "calories": 267,
+      "description": "Layered rice with vegetables",
+      "steps": [
+        "Heat ghee, add cumin, onion",
+        "Add carrot, peas, cook 2 minutes",
+        "Add rice, toast 2 minutes",
+        "Add water (2:1 ratio)",
+        "Cover, cook low heat 20 minutes",
+        "Fluff with fork"
+      ]
+    },
+    {
+      "name": "Mushroom Curry",
+      "ingredients": ["mushroom", "onion", "garlic", "tomato", "cream", "oil", "salt"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 161,
+      "description": "Creamy mushroom sauce",
+      "steps": [
+        "Clean and slice mushrooms",
+        "Heat oil, add garlic",
+        "Add onion, cook until soft",
+        "Add tomato, cook 2 minutes",
+        "Add mushrooms, cream",
+        "Simmer 10 minutes"
+      ]
+    },
+    {
+      "name": "Green Bean Curry",
+      "ingredients": ["green beans", "onion", "garlic", "tomato", "oil", "cumin", "salt"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 98,
+      "description": "Fresh green bean curry",
+      "steps": [
+        "Trim and cut green beans",
+        "Heat oil, add cumin",
+        "Add onion, garlic",
+        "Add green beans, cook 5 minutes",
+        "Add tomato",
+        "Cook 10 minutes until soft"
+      ]
+    },
+    {
+      "name": "Pumpkin Curry",
+      "ingredients": ["pumpkin", "onion", "garlic", "tomato", "coconut milk", "oil", "salt"],
+      "prep_time": 30,
+      "difficulty": "Easy",
+      "calories": 156,
+      "description": "Creamy pumpkin and coconut curry",
+      "steps": [
+        "Cut pumpkin into cubes",
+        "Heat oil, add onion, garlic",
+        "Add tomato, cook 2 minutes",
+        "Add pumpkin, coconut milk",
+        "Simmer 20 minutes until soft",
+        "Season with salt"
+      ]
+    },
+    {
+      "name": "Brinjal Fry",
+      "ingredients": ["eggplant", "flour", "oil", "salt", "turmeric", "chili"],
+      "prep_time": 25,
+      "difficulty": "Easy",
+      "calories": 167,
+      "description": "Fried eggplant slices",
+      "steps": [
+        "Slice eggplant lengthwise",
+        "Mix flour, salt, turmeric, chili",
+        "Coat eggplant slices",
+        "Heat oil",
+        "Fry until golden and crispy",
+        "Drain on paper towels"
+      ]
+    },
+    {
+      "name": "Corn Curry",
+      "ingredients": ["corn", "onion", "tomato", "cream", "oil", "cumin", "salt"],
+      "prep_time": 20,
+      "difficulty": "Easy",
+      "calories": 134,
+      "description": "Creamy corn and tomato curry",
+      "steps": [
+        "Heat oil, add cumin",
+        "Add onion, cook until soft",
+        "Add tomato, cook 2 minutes",
+        "Add corn kernels",
+        "Add cream, simmer 10 minutes",
+        "Season with salt"
+      ]
+    }
+  ]
+}

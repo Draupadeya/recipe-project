@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Intelligence | Ollama Recipe Generator</title>
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --accent: #10b981;
+            --dark-bg: #0a0a0c;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0c 0%, #1e1b4b 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            height: 90vh;
+        }
+
+        .panel {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+
+        .header {
+            padding: 30px;
+            border-bottom: 1px solid var(--glass-border);
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header h1 span {
+            color: var(--primary);
+        }
+
+        .header p {
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--primary);
+        }
+
+        button {
+            background: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+
+        button.secondary:hover {
+            background: rgba(255,255,255,0.05);
+            box-shadow: none;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .tag.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tag .remove {
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+        .tag .remove:hover {
+            opacity: 1;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            border: 1px solid;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .status.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #f87171;
+        }
+
+        .status.info {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        .status.warning {
+            background: rgba(217, 119, 6, 0.1);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .recipe-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            padding: 18px;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .recipe-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .recipe-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .recipe-time {
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 12px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.user {
+            background: rgba(255, 107, 53, 0.15);
+            border-left: 3px solid var(--primary);
+            margin-left: 20px;
+        }
+
+        .message.assistant {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 3px solid var(--accent);
+            margin-right: 20px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            padding: 15px 25px;
+            border-top: 1px solid var(--glass-border);
+            font-size: 11px;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 1000px) {
+            .container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+        }
+
+        .processing {
+            text-align: center;
+            color: var(--text-dim);
+            padding: 30px;
+            font-size: 14px;
+        }
+
+        .conflict-warning {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            padding: 15px;
+            border-radius: 12px;
+            color: #fca5a5;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- LEFT PANEL: RECIPE SEARCH -->
+        <div class="panel">
+            <div class="header">
+                <h1>Chef <span>Intelligence</span></h1>
+                <p>Local Recipe Generator</p>
+            </div>
+            <div class="content">
+                <div id="statusArea"></div>
+
+                <div class="section">
+                    <div class="section-title">🥘 Add Ingredients</div>
+                    <div class="input-group">
+                        <input type="text" id="ingredientInput" placeholder="e.g., potato, onion, oil..." onkeypress="handleIngredientEnter(event)">
+                        <button onclick="addIngredient()">Add</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div id="ingredientsTags" class="tags-container"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">🎯 Dietary Filters</div>
+                    <div id="filtersTags" class="tags-container"></div>
+                </div>
+
+                <div class="section">
+                    <button onclick="generateRecipe()" style="width: 100%; padding: 15px; font-size: 15px;">
+                        🍳 Generate Recipe
+                    </button>
+                </div>
+
+                <button onclick="resetSession()" class="secondary" style="width: 100%; margin-top: 10px;">
+                    Reset
+                </button>
+
+                <div id="recipeDisplay" style="margin-top: 20px;"></div>
+            </div>
+            <div class="footer">
+                Ollama Powered | Local Inference
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL: CHAT -->
+        <div class="panel">
+            <div class="header">
+                <h1>Sous-Chef <span>AI</span></h1>
+                <p>Recipe Q&A</p>
+            </div>
+            <div class="content">
+                <div class="message-container" id="chatContainer">
+                    <div class="message assistant">
+                        👨‍🍳 Greetings, Chef! I'm your AI sous chef. Ask me anything about recipes!
+                    </div>
+                </div>
+            </div>
+            <div style="padding: 20px; border-top: 1px solid var(--glass-border); background: var(--glass);">
+                <div class="input-group">
+                    <input type="text" id="chatInput" placeholder="Ask me about recipes..." onkeypress="handleChatEnter(event)">
+                    <button onclick="sendChat()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        const state = {
+            ingredients: [],
+            filters: [],
+            generating: false
+        };
+
+        // Load on startup
+        window.addEventListener('load', async () => {
+            await checkStatus();
+            await loadFilters();
+        });
+
+        async function checkStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/status`);
+                const data = await response.json();
+                
+                if (data.ollama_connected) {
+                    showStatus(`✅ Ollama Connected - ${data.ollama_models.length} model(s) ready`, 'success');
+                } else {
+                    showStatus('⚠️ Ollama not connected. Make sure Ollama is running!', 'error');
+                }
+            } catch (error) {
+                showStatus('❌ Cannot reach backend', 'error');
+            }
+        }
+
+        async function loadFilters() {
+            try {
+                const response = await fetch(`${API_BASE}/dietary-filters`);
+                const data = await response.json();
+                const container = document.getElementById('filtersTags');
+                
+                container.innerHTML = data.available_filters.map(filter => `
+                    <div class="tag" onclick="toggleFilter('${filter}', this)">
+                        ${filter}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        function toggleFilter(name, element) {
+            element.classList.toggle('active');
+            
+            if (state.filters.includes(name)) {
+                state.filters = state.filters.filter(f => f !== name);
+            } else {
+                state.filters.push(name);
+            }
+        }
+
+        function handleIngredientEnter(event) {
+            if (event.key === 'Enter') {
+                addIngredient();
+            }
+        }
+
+        function addIngredient() {
+            const input = document.getElementById('ingredientInput');
+            const ingredient = input.value.trim();
+            
+            if (!ingredient) return;
+            
+            // Guardrail: Check for unsafe ingredients
+            const badKeywords = ['spoiled', 'rotten', 'expired', 'moldy', 'bad', 'toxic', 'poisoned'];
+            if (badKeywords.some(kw => ingredient.toLowerCase().includes(kw))) {
+                showStatus('🚫 Use only fresh, safe ingredients!', 'error');
+                input.value = '';
+                return;
+            }
+            
+            if (state.ingredients.includes(ingredient.toLowerCase())) {
+                input.value = '';
+                return;
+            }
+            
+            state.ingredients.push(ingredient.toLowerCase());
+            input.value = '';
+            updateIngredientsTags();
+        }
+
+        function removeIngredient(ing) {
+            state.ingredients = state.ingredients.filter(i => i !== ing);
+            updateIngredientsTags();
+        }
+
+        function updateIngredientsTags() {
+            const container = document.getElementById('ingredientsTags');
+            container.innerHTML = state.ingredients.map(ing => `
+                <div class="tag active">
+                    ${ing}
+                    <span class="remove" onclick="removeIngredient('${ing}')">×</span>
+                </div>
+            `).join('');
+        }
+
+        async function generateRecipe() {
+            if (state.ingredients.length === 0) {
+                showStatus('Please add some ingredients first!', 'info');
+                return;
+            }
+
+            if (state.filters.length === 0) {
+                showStatus('Please select at least ONE dietary filter!', 'warning');
+                return;
+            }
+
+            if (state.generating) {
+                showStatus('Already generating... please wait', 'info');
+                return;
+            }
+
+            state.generating = true;
+            const statusMsg = showStatus('🔄 Generating recipe names & quick preview...', 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/ingredients`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        ingredients: state.ingredients,
+                        dietary_filters: state.filters
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'danger') {
+                    // Safety warning - dangerous ingredients
+                    document.getElementById('recipeDisplay').innerHTML = `
+                        <div class="conflict-warning" style="background: rgba(239, 68, 68, 0.15); border-color: #dc2626;">
+                            <strong>🚫 SAFETY ALERT!</strong><br>
+                            ${data.message}
+                        </div>
+                    `;
+                    showStatus('Dangerous ingredients detected - cannot proceed', 'error');
+                } else if (data.status === 'warning') {
+                    // Dietary conflict
+                    document.getElementById('recipeDisplay').innerHTML = `
+                        <div class="conflict-warning">
+                            <strong>⚠️ Dietary Conflict!</strong><br>
+                            ${data.message}
+                        </div>
+                    `;
+                    showStatus('Dietary conflict detected', 'warning');
+                } else if (data.status === 'success') {
+                    // Success - show recipe quick preview
+                    displayRecipePreview(data);
+                    showStatus(`✅ Quick preview in ${data.suggestion_time.toFixed(1)}s | Ask Sous-Chef for full details!`, 'success');
+                } else if (data.status === 'error') {
+                    showStatus(`Error: ${data.message}`, 'error');
+                    document.getElementById('recipeDisplay').innerHTML = `
+                        <div style="text-align: center; padding: 20px; color: var(--text-dim);">
+                            ❌ ${data.message}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                showStatus('Failed to generate recipe', 'error');
+                console.error(error);
+            } finally {
+                state.generating = false;
+            }
+        }
+
+        function displayRecipePreview(data) {
+            const container = document.getElementById('recipeDisplay');
+            const recipes = data.recipes || [];
+            
+            if (recipes.length === 0) {
+                container.innerHTML = `<div style="text-align: center; padding: 20px; color: var(--text-dim);">No recipes found</div>`;
+                return;
+            }
+
+            const recipesHTML = recipes.map(recipe => `
+                <div class="recipe-card" onclick="selectRecipe('${recipe.name}')">
+                    <div class="recipe-name">🍲 ${recipe.name}</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; color: var(--text-dim); margin-top: 10px;">
+                        <div>⏱️ ${recipe.time_mins || '?'} mins</div>
+                        <div>${recipe.difficulty || 'Medium'}</div>
+                    </div>
+                    <div style="font-size: 12px; color: var(--accent); margin-top: 8px;">
+                        ${recipe.vegetarian ? '🥗 Vegetarian' : '🍗 Non-Veg'}
+                    </div>
+                    <div style="font-size: 11px; color: #666; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05);">
+                        👉 Click to ask Sous-Chef for full details
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = recipesHTML;
+
+            // Auto-scroll to recipe
+            setTimeout(() => {
+                document.querySelector('.content').scrollTop = document.querySelector('.content').scrollHeight;
+            }, 100);
+        }
+
+        function selectRecipe(recipeName) {
+            const message = `Tell me the full procedure, ingredients, nutrition, and substitutes for ${recipeName}`;
+            document.getElementById('chatInput').value = message;
+            sendChat();
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Show loading indicator
+            const loadingMsg = document.createElement('div');
+            loadingMsg.className = 'message assistant';
+            loadingMsg.innerHTML = '<span class="loading"></span> Be patient, the procedure will be given shortly...';
+            document.getElementById('chatContainer').appendChild(loadingMsg);
+            document.getElementById('chatContainer').parentElement.scrollTop = document.getElementById('chatContainer').parentElement.scrollHeight;
+
+            try {
+                // Create abort controller for 5 minute (300 second) timeout
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => {
+                    controller.abort();
+                    console.warn('[TIMEOUT] Chat request exceeded 300 seconds (5 minutes)');
+                }, 300000);
+
+                const response = await fetch(`${API_BASE}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+                const data = await response.json();
+                
+                // Remove loading indicator
+                loadingMsg.remove();
+
+                if (data.status === 'danger') {
+                    addChatMessage(`🚫 SAFETY ALERT!\n${data.message}`, 'assistant');
+                } else if (data.status === 'rejected') {
+                    addChatMessage(`🚫 ${data.message}`, 'assistant');
+                } else if (data.status === 'success') {
+                    addChatMessage(data.message, 'assistant');
+                } else if (data.status === 'error') {
+                    addChatMessage(`❌ ${data.message}`, 'assistant');
+                }
+            } catch (error) {
+                loadingMsg.remove();
+                if (error.name === 'AbortError') {
+                    addChatMessage('❌ Request taking too long (3+ minutes). Ollama might be slow or unresponsive. Try again!', 'assistant');
+                } else {
+                    addChatMessage('❌ Network error - trying again...', 'assistant');
+                }
+                console.error(error);
+            }
+        }
+
+        function handleChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendChat();
+            }
+        }
+
+        function addChatMessage(text, role) {
+            const container = document.getElementById('chatContainer');
+            const msg = document.createElement('div');
+            msg.className = `message ${role}`;
+            
+            // Format recipe content with better structure
+            if (role === 'assistant' && (text.includes('Ingredients:') || text.includes('Steps:') || text.includes('Procedure:'))) {
+                msg.innerHTML = formatRecipeForDisplay(text);
+            } else {
+                msg.textContent = text;
+            }
+            
+            container.appendChild(msg);
+            
+            // Auto-scroll
+            container.parentElement.scrollTop = container.parentElement.scrollHeight;
+        }
+
+        function formatRecipeForDisplay(text) {
+            // Convert recipe text into formatted HTML
+            let formatted = text;
+            
+            // Convert lines with numbers followed by periods into bullet points
+            formatted = formatted.replace(/\n(\d+)\.\s/g, '\n• ');
+            
+            // Convert "Ingredients:" to bold header
+            formatted = formatted.replace(/Ingredients:/gi, '<strong>🥘 Ingredients:</strong>');
+            formatted = formatted.replace(/Procedure:/gi, '<strong>👨‍🍳 Procedure:</strong>');
+            formatted = formatted.replace(/Steps:/gi, '<strong>👨‍🍳 Steps:</strong>');
+            formatted = formatted.replace(/Nutrition:/gi, '<strong>📊 Nutrition:</strong>');
+            formatted = formatted.replace(/Nutritional/gi, '<strong>📊 Nutritional');
+            formatted = formatted.replace(/Substitutes:/gi, '<strong>🔄 Substitutes:</strong>');
+            formatted = formatted.replace(/Substitute:/gi, '<strong>🔄 Substitute:</strong>');
+            
+            // Convert bullet points into list items
+            const lines = formatted.split('\n');
+            let inList = false;
+            let html = '';
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                
+                if (line.startsWith('•') || line.match(/^-\s*/)) {
+                    if (!inList) {
+                        html += '<ul style="margin-left: 20px; margin-top: 10px;">';
+                        inList = true;
+                    }
+                    html += '<li style="margin-bottom: 8px;">' + line.replace(/^[•-]\s*/, '') + '</li>';
+                } else if (line.match(/^<strong>/)) {
+                    if (inList) {
+                        html += '</ul>';
+                        inList = false;
+                    }
+                    html += '<div style="margin-top: 15px; margin-bottom: 10px;">' + line + '</div>';
+                } else if (line.length > 0) {
+                    if (inList) {
+                        // Check if this might be a list item without marker
+                        if (line.match(/^[a-zA-Z]/) && line.match(/[.,;:]/)) {
+                            html += '<li style="margin-bottom: 8px;">' + line + '</li>';
+                        } else {
+                            html += '</ul>';
+                            inList = false;
+                            html += '<div style="margin-bottom: 8px; line-height: 1.6;">' + line + '</div>';
+                        }
+                    } else {
+                        html += '<div style="margin-bottom: 8px; line-height: 1.6;">' + line + '</div>';
+                    }
+                } else {
+                    html += '<br>';
+                }
+            }
+            
+            if (inList) {
+                html += '</ul>';
+            }
+            
+            return html;
+        }
+
+        function showStatus(message, type) {
+            const container = document.getElementById('statusArea');
+            const statusEl = document.createElement('div');
+            statusEl.className = `status ${type}`;
+            statusEl.textContent = message;
+            
+            // Clear previous status
+            container.innerHTML = '';
+            container.appendChild(statusEl);
+            
+            // Auto-remove after 6 seconds
+            setTimeout(() => {
+                if (container.contains(statusEl)) {
+                    statusEl.remove();
+                }
+            }, 6000);
+        }
+
+        async function resetSession() {
+            if (!confirm('Reset all ingredients and filters?')) return;
+
+            try {
+                await fetch(`${API_BASE}/clear`, { method: 'POST' });
+                state.ingredients = [];
+                state.filters = [];
+                updateIngredientsTags();
+                document.querySelectorAll('#filtersTags .tag').forEach(t => t.classList.remove('active'));
+                document.getElementById('recipeDisplay').innerHTML = '';
+                document.getElementById('chatContainer').innerHTML = '<div class="message assistant">👨‍🍳 Chat cleared. Ready for a fresh start!</div>';
+                showStatus('Session reset', 'success');
+            } catch (error) {
+                showStatus('Failed to reset', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

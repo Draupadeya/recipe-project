@@ -1,0 +1,27 @@
+[ENGINE] Loaded 55 recipes from verified_india_recipes.json
+[ENGINE] Loaded 5938 recipes from kagglehub_indian_recipes.json
+[ENGINE] Loaded 12 recipes from d:\infogant\recipe-chatbot\data\recipes.json
+[ENGINE] [OK] Indexed 5963 recipes
+[ENGINE] [OK] Indexed 5051 ingredients
+================================================================================
+ENHANCED RECIPE CHATBOT - FLASK BACKEND
+================================================================================
+
+[OK] Recipe Engine: 5963 recipes loaded
+[OK] Ollama: Connected
+[OK] Active Model: recipe-chef
+[OK] Available Models: recipe-chef:latest, mistral:latest
+
+[INFO] APIs available:
+  POST /api/ingredients          - Add ingredients, get recipes (with Ollama suggestions)
+  GET  /api/recipes              - Get current recipes
+  GET  /api/procedure/<recipe>   - Get full cooking procedure
+  POST /api/chat                 - Chat about recipes (powered by Ollama recipe-chef model)
+  GET  /api/status               - Check system status
+
+================================================================================
+[READY] Flask backend ready at http://localhost:5000
+================================================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: off
